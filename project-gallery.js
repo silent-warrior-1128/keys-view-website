@@ -55,7 +55,7 @@
   function renderHome(P) {
     var home = document.getElementById('recent-projects');
     if (!home || !P.length) return;
-    document.getElementById('recent-projects-heading').textContent = "Projects we've closed out";
+    document.getElementById('recent-projects-heading').textContent = "Completed Work";
     home.innerHTML = '';
     P.slice(0, 3).forEach(function (p) {
       var card = el('a', { 'class': 'card', href: 'projects.html?project=' + encodeURIComponent(p.id), style: 'display:block;text-decoration:none;color:#10243A;border:1px solid #DDE2E7;border-radius:4px;overflow:hidden' });
