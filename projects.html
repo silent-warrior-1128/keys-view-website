@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Keys View Construction Group</title>
-<meta name="description" content="Before and after: new builds, remodels, additions and code violation closeouts by Keys View Construction Group.">
+<meta name="description" content="Explore real project photos, including new construction, remodeling, additions, exterior restoration and hardscape.">
 <meta property="og:title" content="Projects | Keys View Construction Group">
-<meta property="og:description" content="Before and after: new builds, remodels, additions and code violation closeouts by Keys View Construction Group.">
+<meta property="og:description" content="Explore real project photos, including new construction, remodeling, additions, exterior restoration and hardscape.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#10243A">
-<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="keys-favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Montserrat:wght@600;700&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="keys-styles.css?v=7">
 <style>
 #project-photo-view figcaption { display:none; }
 @media (max-width:700px) {
@@ -33,13 +33,29 @@
   #project-photo-view { gap:14px !important; }
   #project-photo-view > section { padding:10px !important; }
 }
+
+#featured[hidden]{display:none}
+#project-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:16px !important}
+.portfolio-card{display:block;width:100%;height:100%;text-align:left}
+.portfolio-cover{aspect-ratio:4/3;overflow:hidden;background:#eeeeed}
+.portfolio-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.portfolio-body{padding:16px}.portfolio-body h3{margin:10px 0 2px;font-family:Montserrat,system-ui,sans-serif;font-size:18px;line-height:1.25}.portfolio-body p{margin:0;font-size:15px;color:#4c4c4c}.portfolio-stage{display:block;margin-top:6px;font-size:12px;color:#4c4c4c}
+#project-photo-view{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:18px;align-items:start}
+.photo-stage{min-width:0;background:#222222;border:1px solid #4a4a4a;padding:18px;border-radius:6px}
+.photo-stage h3{margin:0 0 14px;color:#C5A059;font-size:17px;letter-spacing:.09em;text-transform:uppercase;font-family:Montserrat,system-ui,sans-serif}
+.photo-stage-work,.photo-stage-detail{grid-column:1/-1}
+.stage-photos{display:grid;gap:14px}.photo-stage-work .stage-photos,.photo-stage-detail .stage-photos{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stage-photo{display:block;background:#111111;border-radius:4px;overflow:hidden;cursor:zoom-in}
+.stage-photo img{display:block;width:100%;height:auto;max-height:540px;object-fit:contain;background:#111111}
+.photo-stage-work .stage-photo img,.photo-stage-detail .stage-photo img{max-height:380px}
+@media(max-width:800px){#project-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}.portfolio-body{padding:10px}.portfolio-body h3{font-size:14px}.portfolio-body p{font-size:12px}.portfolio-body .tag{font-size:9px;padding:4px 6px;line-height:1.25;letter-spacing:.04em;white-space:normal}#project-photo-view{grid-template-columns:1fr !important}.photo-stage-work .stage-photos,.photo-stage-detail .stage-photos{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-stage{padding:10px}.photo-stage h3{font-size:15px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div style="font-family: 'Open Sans', system-ui, sans-serif; color: #10243A; background: #FFFFFF; font-size: 18px; line-height: 1.6">
+<div style="font-family: 'Open Sans', system-ui, sans-serif; color: #111111; background: #FFFFFF; font-size: 18px; line-height: 1.6">
 
-<header style="background: #10243A">
+<header style="background: #111111">
   <div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
     <a href="index.html" aria-label="Keys View Construction Group, home" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #FFFFFF; min-height: 44px">
       <svg width="58" height="34" viewBox="4 4 56 33" fill="none" stroke="#C5A059" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M21 30a11 11 0 0 1 22 0z" fill="#C5A059" stroke="none"></path><path d="M18.14 24.26L14.44 22.72M21.39 19.39L15.74 13.74M26.26 16.14L24.72 12.44M32 15V7M37.74 16.14L39.28 12.44M42.61 19.39L48.26 13.74M45.86 24.26L49.56 22.72M8 30H56M16 35H48"></path></svg>
@@ -59,56 +75,55 @@
 </header>
 <main id="main">
 
-<section style="background: #10243A; color: #FFFFFF; border-top: 1px solid #22394F">
+<section style="background: #111111; color: #FFFFFF; border-top: 1px solid #292929">
   <div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 64px">
     <p style="margin: 0 0 16px; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.32em; color: #C5A059">PROJECTS</p>
     <h1 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 80px; line-height: 0.95; letter-spacing: 0.02em">See the difference</h1>
     <div style="width: 72px; height: 3px; background: #C5A059; margin: 28px 0"></div>
-    <p style="margin: 0; font-size: 20px; color: #D5DCE3; max-width: 640px">Real project photos showing the work before and after. Choose any project below to see its photos.</p>
-    <p id="project-example-note" style="margin:12px 0 0;color:#D5DCE3;font-size:14px">Illustrative examples until project photos are added.</p>
-  </div>
-</section>
-
-<section id="featured" aria-labelledby="featured-h" style="background: #10243A; color: #FFFFFF; scroll-margin-top: 16px">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 88px">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-bottom:28px">
-      <div>
-        <h2 id="featured-h" style="margin:0;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:40px;line-height:1.05;letter-spacing:.02em"></h2>
-        <p id="feat-meta" style="margin:4px 0 0;color:#D5DCE3"></p>
-      </div>
-      <p id="feat-scope" style="margin:0;max-width:520px;color:#D5DCE3;font-size:17px"></p>
-    </div>
-    <div id="project-photo-view" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start" aria-label="Project before and after photographs"></div>
-    <p style="margin:24px 0 0;font-size:14px;color:#D5DCE3">Select any photograph to open it at full size.</p>
+    <p style="margin: 0; font-size: 20px; color: #d9d9d9; max-width: 640px">Explore our project experience. Choose a project to see real photos from the work and completed results.</p>
   </div>
 </section>
 
 <section style="background: #FFFFFF">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 96px">
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 48px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 20px">
       <div>
         <p style="margin: 0 0 12px; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.32em; color: #8A6A2B">ALL PROJECTS</p>
-        <h2 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: 0.02em">Browse by type</h2>
+        <h2 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 44px; line-height: 1; letter-spacing: 0.02em">Browse by type</h2>
       </div>
       <div id="project-filters" role="group" aria-label="Filter projects" style="display: flex; flex-wrap: wrap; gap: 8px"></div>
     </div>
-    <p id="project-count" style="margin: 0 0 24px; font-size: 16px; color: #4A5561" aria-live="polite"></p>
+    <p id="project-count" style="margin: 0 0 24px; font-size: 16px; color: #4c4c4c" aria-live="polite"></p>
     <div id="project-photo-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 24px"></div>
   </div>
 </section>
 
-<section style="background: #F5F6F8">
+<section id="featured" hidden aria-labelledby="featured-h" style="background: #111111; color: #FFFFFF; scroll-margin-top: 16px">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 56px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-bottom:28px">
+      <div>
+        <h2 id="featured-h" style="margin:0;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:40px;line-height:1.05;letter-spacing:.02em"></h2>
+        <p id="feat-meta" style="margin:4px 0 0;color:#d9d9d9"></p>
+      </div>
+      <p id="feat-scope" style="margin:0;max-width:520px;color:#d9d9d9;font-size:17px"></p>
+    </div>
+    <div id="project-photo-view" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start" aria-label="Project photographs"></div>
+    <p style="margin:24px 0 0;font-size:14px;color:#d9d9d9">Select any photograph to open it at full size.</p>
+  </div>
+</section>
+
+<section style="background: #f5f5f4">
   <div style="max-width: 880px; margin: 0 auto; padding: 88px 24px; text-align: center">
     <h2 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 64px; line-height: 1; letter-spacing: 0.02em">Your project could be next</h2>
     <div style="width: 72px; height: 3px; background: #C5A059; margin: 24px auto"></div>
-    <p style="margin: 0 0 40px; font-size: 20px; color: #4A5561">Tell us what you're planning and we'll set up a walkthrough.</p>
+    <p style="margin: 0 0 40px; font-size: 20px; color: #4c4c4c">Tell us what you're planning and we'll set up a walkthrough.</p>
     <a class="btn btn-navy" href="contact.html">Request an estimate</a>
   </div>
 </section>
 
 </main>
 
-<footer style="background: #1C2226; color: #D5DCE3">
+<footer style="background: #191919; color: #d9d9d9">
   <div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px">
     <div>
       <svg width="72" height="42" viewBox="4 4 56 33" fill="none" stroke="#C5A059" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M21 30a11 11 0 0 1 22 0z" fill="#C5A059" stroke="none"></path><path d="M18.14 24.26L14.44 22.72M21.39 19.39L15.74 13.74M26.26 16.14L24.72 12.44M32 15V7M37.74 16.14L39.28 12.44M42.61 19.39L48.26 13.74M45.86 24.26L49.56 22.72M8 30H56M16 35H48"></path></svg>
@@ -134,7 +149,7 @@
       <span>Serving Miami, Broward &amp; West Palm Beach</span>
     </div>
   </div>
-  <div style="max-width: 1200px; margin: 0 auto; padding: 24px; border-top: 1px solid #2E383F; font-size: 14px; color: #AEB8C3; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px; border-top: 1px solid #333333; font-size: 14px; color: #b5b5b5; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px">
     <span>© <span id="year">2026</span> Keys View Construction Group</span>
     <a class="footlink" href="privacy.html">Privacy Policy</a>
     <span>Licensed &amp; insured</span>
@@ -144,6 +159,6 @@
 </div>
 
 <script src="js/main.js" defer></script>
-<script src="project-gallery.js?v=3" defer></script>
+<script src="project-gallery.js?v=7" defer></script>
 </body>
 </html>
