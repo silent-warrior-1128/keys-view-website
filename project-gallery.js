@@ -15,7 +15,7 @@
   ];
   // Editorial project notes describe visible work, without inventing permit status or client claims.
   var STORIES = {
-    'remodel--structural-and-interior-repairs--unspecified': {headline:'Rebuild from the structure',scope:'Concrete slab removal and preparation, reinforcement, masonry, roofing and plumbing work, plus bathroom repairs. The photographs show the work in progress.',service:'remodel'},
+    'remodel--structural-and-interior-repairs--unspecified': {headline:'Rebuild from the structure',scope:'Concrete slab removal and preparation, reinforcement, masonry, roofing and plumbing work, followed by refreshed interiors, kitchen finishes and wood-look flooring.',service:'remodel'},
     'new--51st-street-residence--miami': {headline:'From bare lot to home',scope:'Site preparation, foundation and masonry, roof framing, and a finished residence.',service:'new'},
     'additions--home-addition-and-remodel--miami-shores': {headline:'Make room for the way you live',scope:'An addition and renovation, including structural work, a covered outdoor living area and updated finishes.',service:'additions'},
     'remodel--kitchen-bath-and-interior-renovation--unspecified': {headline:'Reimagine the interior',scope:'Shower demolition and reconstruction, cabinetry, tile, doors, flooring and refreshed interior living space.',service:'remodel'},
