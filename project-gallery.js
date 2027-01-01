@@ -13,6 +13,35 @@
     'hardscape--driveway-transformation--unspecified',
     'new--residential-exterior-and-landscaping--unspecified'
   ];
+  // Editorial project notes describe visible work, without inventing permit status or client claims.
+  var STORIES = {
+    'new--51st-street-residence--miami': {headline:'From bare lot to home',scope:'Site preparation, foundation and masonry, roof framing, and a finished residence.',service:'new'},
+    'additions--home-addition-and-remodel--miami-shores': {headline:'Make room for the way you live',scope:'An addition and renovation, including structural work, a covered outdoor living area and updated finishes.',service:'additions'},
+    'remodel--kitchen-bath-and-interior-renovation--unspecified': {headline:'Reimagine the interior',scope:'Shower demolition and reconstruction, cabinetry, tile, doors, flooring and refreshed interior living space.',service:'remodel'},
+    'remodel--interior-renovation--west-park': {headline:'Bring an older home back to life',scope:'An interior transformation with an updated kitchen, baths and flooring.',service:'remodel'},
+    'remodel--overtown-heritage-corner--overtown-miami': {headline:'Preserve the character of a neighborhood',scope:'Commercial building improvements, including exterior repairs, painting, murals and storefront details.',service:'exterior'},
+    'exterior--commercial-storefront-restoration--unspecified': {headline:'Give a business a better first impression',scope:'Facade repairs, refreshed paint and coordinated storefront awnings.',service:'exterior'},
+    'hardscape--driveway-transformation--unspecified': {headline:'Upgrade the approach',scope:'A redesigned concrete driveway with defined green joints and a clean, geometric pattern.',service:'hardscape'},
+    'new--residential-exterior-and-landscaping--unspecified': {headline:'Bring the exterior together',scope:'Residential exterior improvements, concrete and landscaping.',service:'exterior'},
+    'new--residential-reconstruction--opa-locka': {headline:'Rebuild and renew',scope:'Residential demolition and reconstruction, from site conditions to a completed exterior.',service:'new'},
+    'exterior--culmer-facade-beautification--overtown-miami': {headline:'Improve homes across a community',scope:'Exterior painting, stucco restoration and other facade improvements across residential buildings.',service:'exterior'},
+    'exterior--siding-and-window-restoration--coconut-grove': {headline:'Restore the building envelope',scope:'Exterior siding and window restoration, showing existing conditions and installation work.',service:'exterior'},
+    'exterior--st-john-restoration--unspecified': {headline:'Repair and restore',scope:'Exterior building restoration in progress, including masonry and wall surface preparation.',service:'exterior'},
+    'new--residential-construction--homestead': {headline:'Build from the foundation up',scope:'Residential construction in progress, from foundation preparation to masonry, roofing and interiors.',service:'new'},
+    'remodel--bathroom-remodel-details--unspecified': {headline:'Finish with care',scope:'Bathroom fixtures, tile, vanity and shower details.',service:'remodel'},
+    'remodel--bathroom-renovation-examples--unspecified': {headline:'Get the details right',scope:'Bathroom demolition, substrate preparation and renovation details.',service:'remodel'},
+    'exterior--on-the-job-field-work--unspecified': {headline:'Work beneath the finish',scope:'Hands-on examples of exterior repair and preparation on active jobsites.',service:'exterior'}
+  };
+  var SERVICE_NAMES={new:'New construction',remodel:'Remodeling',additions:'Additions',exterior:'Exterior restoration',hardscape:'Driveways & hardscape',code:'Code violations & permits'};
+  var HOME_STORIES=[
+    'new--51st-street-residence--miami',
+    'additions--home-addition-and-remodel--miami-shores',
+    'remodel--kitchen-bath-and-interior-renovation--unspecified',
+    'exterior--commercial-storefront-restoration--unspecified',
+    'remodel--overtown-heritage-corner--overtown-miami',
+    'hardscape--driveway-transformation--unspecified',
+    'new--residential-exterior-and-landscaping--unspecified'
+  ];
   // Keep the uploaded original, but omit the exact duplicate in the public gallery.
   var OMIT = 'images/project--remodel--overtown-heritage-corner--overtown-miami--before-03.jpg';
   function el(tag, attrs, text) {
@@ -48,6 +77,7 @@
         var good=p.photos.before.findIndex(function(path){return /--before-04\.jpg$/.test(path);});
         if(good>0)p.photos.before.unshift(p.photos.before.splice(good,1)[0]);
       }
+      if(p.id==='remodel--kitchen-bath-and-interior-renovation--unspecified')p.name='Kitchen, Bath & Interior Renovation';
       p.cover=p.photos.after[0]||p.photos.detail[0]||p.photos.work[0]||p.photos.before[0];
       p.completed=p.photos.after.length>0;
       return p;
@@ -68,12 +98,36 @@
     card.appendChild(body);
     return card;
   }
+  function serviceLink(service){
+    return el('a',{class:'story-service',href:'services.html#'+service},'Explore '+SERVICE_NAMES[service].toLowerCase()+' →');
+  }
   function renderHome(P){
     var home=document.getElementById('recent-projects');if(!home)return;
     home.innerHTML='';
-    var projects=P.filter(function(p){return p.completed;}).slice(0,6);
-    if(!projects.length){home.appendChild(el('p',null,'Explore our project experience.'));return;}
-    projects.forEach(function(p){home.appendChild(addCard(p,true,false));});
+    var selected=HOME_STORIES.map(function(id){return P.find(function(p){return p.id===id&&p.completed;});}).filter(Boolean);
+    if(!selected.length)selected=P.filter(function(p){return p.completed;}).slice(0,7);
+    if(!selected.length){home.appendChild(el('p',null,'Explore our project experience.'));return;}
+    selected.forEach(function(p,i){
+      var story=STORIES[p.id]||{headline:p.name,scope:'See real photos from the project.',service:p.cat};
+      var href='projects.html?project='+encodeURIComponent(p.id),lead=i===0&&p.photos.work.length;
+      var card=el('article',{class:'story-card'+(lead?' story-lead':'')});
+      var media=el('a',{class:'story-media'+(lead?' story-pair':''),href:href,'aria-label':'See project: '+p.name});
+      if(lead){
+        var progress=el('div',{class:'story-frame'});progress.appendChild(el('img',{src:p.photos.work[0],alt:p.name+' during construction',loading:'lazy',decoding:'async'}));
+        progress.appendChild(el('span',{class:'story-overlay'},'IN PROGRESS'));media.appendChild(progress);
+      }
+      var finish=el('div',{class:'story-frame'});finish.appendChild(el('img',{src:p.cover,alt:p.name,loading:'lazy',decoding:'async'}));
+      if(lead)finish.appendChild(el('span',{class:'story-overlay'},'COMPLETED'));
+      media.appendChild(finish);card.appendChild(media);
+      var content=el('div',{class:'story-body'});
+      content.appendChild(el('span',{class:'story-kicker'},SERVICE_NAMES[story.service]||CATS[p.cat]));
+      content.appendChild(el('h3',null,story.headline));
+      content.appendChild(el('p',{class:'story-place'},p.name+(p.place?' · '+p.place:'')));
+      content.appendChild(el('p',{class:'story-scope'},story.scope));
+      var links=el('div',{class:'story-links'});links.appendChild(el('a',{class:'story-project',href:href},'View project →'));
+      links.appendChild(serviceLink(story.service));content.appendChild(links);
+      card.appendChild(content);home.appendChild(card);
+    });
   }
   function initGallery(P){
     var grid=document.getElementById('project-photo-grid');if(!grid)return;
@@ -129,7 +183,10 @@
       document.getElementById('featured').hidden=false;
       document.getElementById('featured-h').textContent=p.name;
       document.getElementById('feat-meta').textContent=CATS[p.cat]+(p.place?' · '+p.place:'');
-      document.getElementById('feat-scope').textContent='';
+      var scope=document.getElementById('feat-scope'),story=STORIES[p.id];
+      scope.replaceChildren();
+      if(story){scope.appendChild(el('p',{class:'project-story-scope'},story.scope));scope.appendChild(serviceLink(story.service));}
+      else {scope.appendChild(el('p',{class:'project-story-scope'},'Explore the photos for a closer look at the work.'));scope.appendChild(serviceLink(p.cat));}
       renderPhotoView(p);renderGrid();
       if(scroll)document.getElementById('featured').scrollIntoView({behavior:'smooth',block:'start'});
     }

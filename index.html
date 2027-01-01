@@ -34,13 +34,56 @@
   #home-recent-work h2 + div { margin-top:12px !important; }
   #recent-projects { margin-top:18px !important; gap:16px !important; }
 }
-/* Real project cards keep photos prominent on mobile. */
-#recent-projects {grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
-.portfolio-card{display:block;text-decoration:none;color:#111111;border:1px solid #dededb;border-radius:5px;overflow:hidden;background:#fff}
-.portfolio-cover{aspect-ratio:4/3;overflow:hidden;background:#eeeeed}
-.portfolio-cover img{width:100%;height:100%;object-fit:cover;display:block}
-.portfolio-body{padding:18px}.portfolio-body h3{margin:10px 0 2px;font-family:Montserrat,system-ui,sans-serif;font-size:19px;line-height:1.25}.portfolio-body p{margin:0;font-size:15px;color:#4c4c4c}
-@media(max-width:800px){#recent-projects{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.portfolio-body{padding:10px}.portfolio-body h3{font-size:14px}.portfolio-body p{font-size:12px}.portfolio-body .tag{font-size:9px;letter-spacing:.04em;padding:4px 6px;line-height:1.25;white-space:normal}}
+/* Editorial portfolio: real work paired with an explanation of each service. */
+#recent-projects{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:20px !important}
+.story-card{display:grid;grid-template-columns:minmax(0,44%) minmax(0,56%);background:#f5f5f4;border:1px solid #dededb;border-radius:6px;overflow:hidden}
+.story-card.story-lead{grid-column:1/-1;grid-template-columns:minmax(0,64%) minmax(0,36%);background:#111111;color:white}
+.story-media{display:grid;min-width:0;min-height:100%;text-decoration:none;background:#191919}
+.story-pair{grid-template-columns:1fr 1fr;gap:3px}
+.story-frame{position:relative;min-width:0;min-height:180px;overflow:hidden}
+.story-frame img{position:absolute;width:100%;height:100%;object-fit:cover;display:block}
+.story-lead .story-frame{min-height:320px}
+.story-overlay{position:absolute;bottom:12px;left:12px;background:rgba(17,17,17,.88);color:white;font:700 10px Montserrat,system-ui,sans-serif;letter-spacing:.08em;padding:8px}
+.story-body{padding:20px;display:flex;flex-direction:column;min-width:0}
+.story-lead .story-body{justify-content:center;padding:28px}
+.story-kicker{color:#8A6A2B;font:700 11px Montserrat,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.story-lead .story-kicker{color:#C5A059}
+.story-body h3{font:700 clamp(18px,2vw,25px)/1.16 Montserrat,system-ui,sans-serif;margin:10px 0 8px}
+.story-lead h3{font:400 clamp(34px,4vw,48px)/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.02em}
+.story-place{color:#555;font-size:12px;font-weight:600;margin:0 0 8px}
+.story-scope{margin:0 0 16px;font-size:14px;line-height:1.45;color:#333}
+.story-lead .story-place,.story-lead .story-scope{color:#dededb}
+.story-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 16px}
+.story-project,.story-service{font-weight:700;font-size:12px;line-height:1.3;text-decoration:none;padding:8px 0;color:#111111}
+.story-project{border-bottom:2px solid #C5A059}
+.story-service{color:#6f5522}
+.story-lead .story-project,.story-lead .story-service{color:#C5A059}
+.story-project:hover,.story-service:hover{text-decoration:underline}
+.home-permits{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);margin-top:22px;overflow:hidden;border-radius:6px;background:#111111;color:white}
+.home-permits img{width:100%;height:100%;min-height:210px;object-fit:cover}
+.home-permits > div{padding:28px;align-self:center}
+.home-permits h3{font:400 36px/1.05 'Bebas Neue',Impact,sans-serif;margin:8px 0}
+.home-permits p{margin:0 0 16px;color:#d9d9d9;font-size:15px}
+.home-permits .btn{min-height:44px;font-size:12px;padding:8px 14px}
+@media(max-width:900px){
+ #recent-projects{grid-template-columns:1fr !important;gap:12px !important}
+ .story-card{grid-template-columns:minmax(0,42%) minmax(0,58%)}
+ .story-card.story-lead{grid-template-columns:1fr}
+ .story-lead .story-frame{min-height:0;aspect-ratio:4/3}
+ .story-lead .story-body{padding:16px}
+ .story-body{padding:14px}
+ .story-body h3{font-size:18px}
+ .story-lead h3{font-size:33px}
+ .story-kicker{font-size:10px;letter-spacing:.04em}
+ .story-scope{font-size:13px}
+ .story-links{gap:3px 10px}
+ .story-project,.story-service{font-size:11px}
+ .story-overlay{left:6px;bottom:6px;font-size:9px;padding:5px}
+ .home-permits{grid-template-columns:1fr}
+ .home-permits img{min-height:0;aspect-ratio:16/8}
+ .home-permits > div{padding:20px}
+}
+@media(max-width:380px){.story-card{grid-template-columns:40% 60%}.story-body{padding:10px}.story-body h3{font-size:16px}}
 </style>
 </head>
 <body>
@@ -71,9 +114,9 @@
   <div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
     <div style="flex: 1 1 480px; min-width: 0">
       <p style="margin: 0 0 20px; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.32em; color: #C5A059">CONSTRUCTION · REMODELING · CODE RESOLUTION</p>
-      <h1 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 88px; line-height: 0.95; letter-spacing: 0.02em">Built right.<br>Permitted right.<br><span style="color: #C5A059">Closed out.</span></h1>
+      <h1 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 88px; line-height: 0.95; letter-spacing: 0.02em">We build.<br>We restore.<br><span style="color: #C5A059">We resolve.</span></h1>
       <div style="width: 72px; height: 3px; background: #C5A059; margin: 32px 0"></div>
-      <p style="margin: 0 0 40px; font-size: 20px; line-height: 1.6; color: #d9d9d9; max-width: 540px">New construction, remodels and additions, managed from groundbreaking to final inspection. When the city gets involved, we handle the permits and violations too.</p>
+      <p style="margin: 0 0 40px; font-size: 20px; line-height: 1.6; color: #d9d9d9; max-width: 540px">From new homes and additions to interior renovations, exterior restoration and permit resolution. One team to guide the work from plans to completion.</p>
       <div style="display: flex; flex-wrap: wrap; gap: 16px">
         <a class="btn btn-gold" href="contact.html">Request an estimate</a>
         <a class="btn btn-ghost" href="services.html#checker">Have a code violation?</a>
@@ -102,6 +145,15 @@
     <div id="recent-projects" style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px">
       <p>Loading project photos…</p>
     </div>
+    <aside class="home-permits">
+      <img src="images/project--exterior--on-the-job-field-work--unspecified--work.jpg" alt="Exterior wall repair during construction" loading="lazy">
+      <div>
+        <span class="story-kicker" style="color:#C5A059">PERMITS &amp; CODE RESOLUTION</span>
+        <h3>When the city gets involved, we can help.</h3>
+        <p>Open permits, unpermitted work and violation notices need a plan, not just paperwork. We coordinate the corrections, filings and inspections.</p>
+        <a class="btn btn-gold" href="services.html#checker">Check your situation</a>
+      </div>
+    </aside>
   </div>
 </section>
 
@@ -122,40 +174,6 @@
     <div style="display: flex; gap: 14px; align-items: flex-start">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8A6A2B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>
       <div><strong style="display: block; font-family: Montserrat, system-ui, sans-serif; font-size: 16px">Groundbreaking to keys</strong><span style="font-size: 16px; color: #4c4c4c">One team, start to finish</span></div>
-    </div>
-  </div>
-</section>
-
-<section style="background: #FFFFFF">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-    <p style="margin: 0 0 12px; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.32em; color: #8A6A2B">WHAT WE DO</p>
-    <h2 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: 0.02em">Four ways we can help</h2>
-    <div style="width: 72px; height: 3px; background: #C5A059; margin: 24px 0 48px"></div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px">
-      <a class="card" href="services.html#new" style="display: flex; flex-direction: column; gap: 12px; padding: 32px; border: 1px solid #dededb; border-radius: 4px; text-decoration: none; color: #111111">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>
-        <h3 style="margin: 8px 0 0; font-family: Montserrat, system-ui, sans-serif; font-size: 22px; line-height: 1.3">New Construction</h3>
-        <p style="margin: 0; font-size: 17px; color: #4c4c4c">Ground-up homes and buildings, from site prep and permits to final walkthrough.</p>
-        <span style="margin-top: auto; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.08em; color: #0B6655">LEARN MORE →</span>
-      </a>
-      <a class="card" href="services.html#remodel" style="display: flex; flex-direction: column; gap: 12px; padding: 32px; border: 1px solid #dededb; border-radius: 4px; text-decoration: none; color: #111111">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"></path><path d="M14 6l3 3"></path></svg>
-        <h3 style="margin: 8px 0 0; font-family: Montserrat, system-ui, sans-serif; font-size: 22px; line-height: 1.3">Remodeling</h3>
-        <p style="margin: 0; font-size: 17px; color: #4c4c4c">Kitchens, baths and whole-home renovations, planned around how you live.</p>
-        <span style="margin-top: auto; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.08em; color: #0B6655">LEARN MORE →</span>
-      </a>
-      <a class="card" href="services.html#additions" style="display: flex; flex-direction: column; gap: 12px; padding: 32px; border: 1px solid #dededb; border-radius: 4px; text-decoration: none; color: #111111">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="10" height="12"></rect><path d="M13 13h8v8h-8"></path><path d="M17 3v6M14 6h6"></path></svg>
-        <h3 style="margin: 8px 0 0; font-family: Montserrat, system-ui, sans-serif; font-size: 22px; line-height: 1.3">Additions</h3>
-        <p style="margin: 0; font-size: 17px; color: #4c4c4c">More room without moving: new bedrooms, suites, second stories and garages.</p>
-        <span style="margin-top: auto; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.08em; color: #0B6655">LEARN MORE →</span>
-      </a>
-      <a class="card" href="services.html#code" style="display: flex; flex-direction: column; gap: 12px; padding: 32px; border: 1px solid #dededb; border-radius: 4px; text-decoration: none; color: #111111">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5"></path><path d="M10 14l2 2 4-4"></path></svg>
-        <h3 style="margin: 8px 0 0; font-family: Montserrat, system-ui, sans-serif; font-size: 22px; line-height: 1.3">Code Violations &amp; Permits</h3>
-        <p style="margin: 0; font-size: 17px; color: #4c4c4c">Open permits, unpermitted work and city notices, resolved and closed.</p>
-        <span style="margin-top: auto; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.08em; color: #0B6655">LEARN MORE →</span>
-      </a>
     </div>
   </div>
 </section>
@@ -189,16 +207,6 @@
 </section>
 
 
-
-<section style="background: #0B6655; color: #FFFFFF">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
-    <div style="flex: 1 1 520px; min-width: 0">
-      <h2 style="margin: 0 0 12px; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: 0.02em">Got a notice from the city?</h2>
-      <p style="margin: 0; font-size: 18px; color: #E3F0EC">Answer three quick questions and we'll tell you what it likely takes to resolve it, and what to have ready when you call.</p>
-    </div>
-    <a class="btn btn-gold" href="services.html#checker">Check your situation</a>
-  </div>
-</section>
 
 <section style="background: #FFFFFF">
   <div style="max-width: 880px; margin: 0 auto; padding: 96px 24px; text-align: center">
@@ -250,6 +258,6 @@
 </div>
 
 <script src="js/main.js" defer></script>
-<script src="project-gallery.js?v=7" defer></script>
+<script src="project-gallery.js?v=9" defer></script>
 </body>
 </html>
