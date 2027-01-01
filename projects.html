@@ -44,34 +44,22 @@
     <p style="margin: 0 0 16px; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.32em; color: #C5A059">PROJECTS</p>
     <h1 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 80px; line-height: 0.95; letter-spacing: 0.02em">See the difference</h1>
     <div style="width: 72px; height: 3px; background: #C5A059; margin: 28px 0"></div>
-    <p style="margin: 0; font-size: 20px; color: #D5DCE3; max-width: 640px">Drag the slider to compare before and after. Choose any project below to load it here.</p>
+    <p style="margin: 0; font-size: 20px; color: #D5DCE3; max-width: 640px">Real project photos showing the work before and after. Choose any project below to see its photos.</p>
     <p id="project-example-note" style="margin:12px 0 0;color:#D5DCE3;font-size:14px">Illustrative examples until project photos are added.</p>
   </div>
 </section>
 
 <section id="featured" aria-labelledby="featured-h" style="background: #10243A; color: #FFFFFF; scroll-margin-top: 16px">
   <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px 88px">
-    <div id="ba-wrap" style="position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #1C2226" role="img" aria-label="Before and after comparison">
-      <img id="ba-before" src="images/kitchen-before.svg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
-      <img id="ba-after" src="images/kitchen-after.svg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; clip-path: inset(0 50% 0 0)">
-      <span style="position: absolute; top: 20px; left: 20px; padding: 6px 12px; background: #C5A059; color: #10243A; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.2em; border-radius: 2px">AFTER</span>
-      <span style="position: absolute; top: 20px; right: 20px; padding: 6px 12px; background: #FFFFFF; color: #10243A; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.2em; border-radius: 2px">BEFORE</span>
-      <div id="ba-handle" aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; margin-left: -1.5px; background: #C5A059">
-        <div style="position: absolute; top: 50%; left: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: #C5A059; display: flex; align-items: center; justify-content: center">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10243A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path></svg>
-        </div>
-      </div>
-    </div>
-    <label for="ba" style="display: block; margin-top: 16px; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.2em; color: #C5A059">DRAG TO COMPARE</label>
-    <input id="ba" class="slider" type="range" min="0" max="100" value="50">
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 16px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-bottom:28px">
       <div>
-        <h2 id="featured-h" style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 40px; line-height: 1.05; letter-spacing: 0.02em"></h2>
-        <p id="feat-meta" style="margin: 4px 0 0; color: #D5DCE3"></p>
+        <h2 id="featured-h" style="margin:0;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:40px;line-height:1.05;letter-spacing:.02em"></h2>
+        <p id="feat-meta" style="margin:4px 0 0;color:#D5DCE3"></p>
       </div>
-      <p id="feat-scope" style="margin: 0; max-width: 520px; color: #D5DCE3; font-size: 17px"></p>
+      <p id="feat-scope" style="margin:0;max-width:520px;color:#D5DCE3;font-size:17px"></p>
     </div>
-    <div id="project-photo-choices" hidden style="margin-top:24px;border-top:1px solid #74869b;padding-top:20px"></div>
+    <div id="project-photo-view" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start" aria-label="Project before and after photographs"></div>
+    <p style="margin:24px 0 0;font-size:14px;color:#D5DCE3">Select any photograph to open it at full size.</p>
   </div>
 </section>
 
@@ -136,6 +124,6 @@
 </div>
 
 <script src="js/main.js" defer></script>
-<script src="project-gallery.js" defer></script>
+<script src="project-gallery.js?v=3" defer></script>
 </body>
 </html>

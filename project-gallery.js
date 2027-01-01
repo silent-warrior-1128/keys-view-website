@@ -1,4 +1,4 @@
-/* Keys View Construction Group — automatic photo gallery */
+/* Keys View Construction Group — automatic photo gallery (no slider) */
 (function () {
   'use strict';
 
@@ -11,7 +11,7 @@
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
   }
-  /* ---------- Projects: before/after slider + filters ---------- */
+  /* ---------- Projects: before/after photo galleries + filters ---------- */
   var grid = document.getElementById('project-photo-grid');
   var CATS = { 'new': 'New Construction', remodel: 'Remodeling', additions: 'Additions', code: 'Code Resolution' };
   var EXAMPLES = [
@@ -72,47 +72,32 @@
     var actual = P.length > 0;
     if (!actual) P = EXAMPLES;
     var filter = 'all', feat = 0;
-    var range = document.getElementById('ba');
-    var afterImg = document.getElementById('ba-after');
-    var beforeImg = document.getElementById('ba-before');
-    var handle = document.getElementById('ba-handle');
-    function setPos(v) {
-      afterImg.style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)';
-      handle.style.left = v + '%';
-    }
-    range.addEventListener('input', function () { setPos(Number(range.value)); });
-    var photoChoices = document.getElementById('project-photo-choices');
-    function renderPhotoChoices(f) {
-      if (!photoChoices) return;
-      photoChoices.innerHTML = '';
-      photoChoices.hidden = f.photos.before.length <= 1 && f.photos.after.length <= 1;
-      if (photoChoices.hidden) return;
-      var tip = el('p', { style: 'color:#D5DCE3;margin:0 0 16px;font-size:15px' }); tip.textContent = 'Select any before and after photo to compare.';
-      photoChoices.appendChild(tip);
+    var photoView = document.getElementById('project-photo-view');
+    function renderPhotoView(f) {
+      if (!photoView) return;
+      photoView.innerHTML = '';
       ['before','after'].forEach(function(side) {
-        var heading = el('h3', {style:'margin:14px 0 8px;color:#C5A059;font-size:14px;text-transform:uppercase;letter-spacing:.10em'});heading.textContent = side + ' photos';photoChoices.appendChild(heading);
-        var row = el('div',{role:'group','aria-label':side+' photos',style:'display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px'});
+        var label = side === 'before' ? 'Before' : 'After';
+        var group = el('section', { 'aria-label':label+' photos', style:'min-width:0;background:#1C2E42;border:1px solid #41536A;padding:16px;border-radius:6px' });
+        var heading = el('h3', {style:'display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;color:#C5A059;font-size:18px;text-transform:uppercase;letter-spacing:.13em;font-family:Montserrat,system-ui,sans-serif'});
+        heading.textContent=label;
+        var count=el('span',{style:'font:400 13px/1.4 system-ui,sans-serif;color:#D5DCE3;letter-spacing:0;text-transform:none'});count.textContent=f.photos[side].length+(f.photos[side].length===1?' photo':' photos');heading.appendChild(count);group.appendChild(heading);
         f.photos[side].forEach(function(path,index) {
-          var btn=el('button',{type:'button','aria-label':side+' photo '+(index+1),'aria-pressed':index===0?'true':'false',style:'border:2px solid '+(index===0?'#C5A059':'#74869b')+';border-radius:4px;background:#22394f;color:white;cursor:pointer;padding:2px;width:90px'});
-          btn.appendChild(el('img',{src:path,alt:'',loading:'lazy',style:'width:100%;height:58px;object-fit:cover;display:block'}));
-          var label=el('span',{style:'font-size:12px'});label.textContent=String(index+1);btn.appendChild(label);
-          btn.addEventListener('click',function(){
-            (side === 'before' ? beforeImg : afterImg).src=path;
-            Array.prototype.forEach.call(row.children,function(c){c.setAttribute('aria-pressed',c===btn?'true':'false');c.style.borderColor=c===btn?'#C5A059':'#74869b';});
-          });row.appendChild(btn);
-        });photoChoices.appendChild(row);
+          var figure=el('figure',{style:'margin:0 0 18px;background:#10243A;border-radius:4px;overflow:hidden'});
+          var photo=el('a',{href:path,target:'_blank',rel:'noopener','aria-label':'Open '+f.name+', '+label.toLowerCase()+' photo '+(index+1)+' at full size',style:'display:block;cursor:zoom-in'});
+          photo.appendChild(el('img',{src:path,alt:f.name+' — '+label.toLowerCase()+' photo '+(index+1),loading:index===0?'eager':'lazy',decoding:'async',style:'display:block;width:100%;height:auto;max-height:600px;object-fit:contain;background:#10243A'}));
+          var caption=el('figcaption',{style:'padding:10px 12px;font-family:Montserrat,system-ui,sans-serif;font-size:13px;color:#D5DCE3'});caption.textContent=label+' '+(index+1);
+          figure.appendChild(photo);figure.appendChild(caption);group.appendChild(figure);
+        });photoView.appendChild(group);
       });
     }
     function setFeature(i) {
       feat = i;
       var f = P[i];
-      beforeImg.src = f.before; afterImg.src = f.after;
-      document.getElementById('ba-wrap').setAttribute('aria-label', 'Before and after comparison for ' + f.name);
       document.getElementById('featured-h').textContent = f.name;
       document.getElementById('feat-meta').textContent = CATS[f.cat] + ' · ' + f.place;
       document.getElementById('feat-scope').textContent = f.scope;
-      range.value = 50; setPos(50);
-      renderPhotoChoices(f);
+      renderPhotoView(f);
       renderGrid();
     }
     var chipsEl = document.getElementById('project-filters');

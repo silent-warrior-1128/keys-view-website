@@ -8,10 +8,10 @@ Static website for [thekeysview.com](https://thekeysview.com), hosted on GitHub 
 | --- | --- |
 | `index.html` | Home page (process timeline) |
 | `services.html` | Services + permit & violation checker |
-| `projects.html` | Projects with before/after slider and filters |
+| `projects.html` | Projects with before/after photo galleries and filters |
 | `contact.html` | Estimate request form |
 | `css/styles.css` | Shared styles and brand colors |
-| `js/main.js` | Interactive pieces: timeline, checker, slider, form |
+| `js/main.js` | Interactive pieces: timeline, checker, form |
 | `images/` | Illustrations, logo mark and favicon |
 | `CNAME` | Tells GitHub Pages to serve the site at thekeysview.com |
 
