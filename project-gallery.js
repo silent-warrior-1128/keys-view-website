@@ -78,18 +78,50 @@
   function initGallery(P){
     var grid=document.getElementById('project-photo-grid');if(!grid)return;
     var view=document.getElementById('project-photo-view'),chips=document.getElementById('project-filters'),filter='all',feat=-1;
+    // Keep the project overview symmetrical, no matter how many photos each stage contains.
+    var dialog=el('dialog',{class:'gallery-dialog','aria-labelledby':'gallery-dialog-title'});
+    var dialogHead=el('div',{class:'gallery-dialog-head'});
+    var dialogTitle=el('h3',{id:'gallery-dialog-title'});
+    var dialogClose=el('button',{type:'button',class:'gallery-close','aria-label':'Close photos'},'Close ×');
+    dialogHead.appendChild(dialogTitle);dialogHead.appendChild(dialogClose);
+    dialog.appendChild(dialogHead);
+    var dialogPhotos=el('div',{class:'gallery-dialog-photos'});
+    dialog.appendChild(dialogPhotos);document.body.appendChild(dialog);
+    var opener=null;
+    dialogClose.addEventListener('click',function(){dialog.close();});
+    dialog.addEventListener('click',function(e){if(e.target===dialog){var r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+    dialog.addEventListener('close',function(){
+      document.body.classList.remove('gallery-dialog-open');
+      if(opener&&opener.isConnected)opener.focus({preventScroll:true});
+      dialogPhotos.replaceChildren();opener=null;
+    });
+    function showStage(p,side,button){
+      var label=LABELS[side];opener=button;
+      dialogTitle.textContent=label+' · '+p.photos[side].length+' '+(p.photos[side].length===1?'photo':'photos');
+      dialogPhotos.replaceChildren();
+      p.photos[side].forEach(function(path,i){
+        var a=el('a',{href:path,target:'_blank',rel:'noopener','aria-label':'Open '+p.name+' '+label.toLowerCase()+' photo '+(i+1)+' at full size',class:'stage-photo'});
+        a.appendChild(el('img',{src:path,alt:p.name+' — '+label.toLowerCase()+' photo '+(i+1),loading:i<4?'eager':'lazy',decoding:'async'}));
+        dialogPhotos.appendChild(a);
+      });
+      dialog.showModal();dialog.scrollTop=0;document.body.classList.add('gallery-dialog-open');
+      dialogClose.focus({preventScroll:true});
+    }
     function renderPhotoView(p){
       view.innerHTML='';
-      STAGES.forEach(function(side){
-        if(!p.photos[side].length)return;
-        var label=LABELS[side],group=el('section',{class:'photo-stage photo-stage-'+side,'aria-label':label+' photos'});
+      var available=STAGES.filter(function(side){return p.photos[side].length;});
+      view.setAttribute('data-stage-count',available.length);
+      available.forEach(function(side){
+        var label=LABELS[side],count=p.photos[side].length;
+        var group=el('section',{class:'photo-stage photo-stage-'+side,'aria-label':label+' photos'});
         group.appendChild(el('h3',null,label));
-        var photos=el('div',{class:'stage-photos'});
-        p.photos[side].forEach(function(path,i){
-          var a=el('a',{href:path,target:'_blank',rel:'noopener','aria-label':'Open '+p.name+' '+label.toLowerCase()+' photo '+(i+1)+' at full size',class:'stage-photo'});
-          a.appendChild(el('img',{src:path,alt:p.name+' — '+label.toLowerCase()+' photo '+(i+1),loading:i===0?'eager':'lazy',decoding:'async'}));
-          photos.appendChild(a);
-        });group.appendChild(photos);view.appendChild(group);
+        var button=el('button',{type:'button',class:'stage-preview','aria-haspopup':'dialog','aria-label':'View '+(count===1?'the photo':'all '+count+' photos')+' · '+label});
+        var thumb=el('div',{class:'stage-preview-image'});
+        thumb.appendChild(el('img',{src:p.photos[side][0],alt:p.name+' — '+label,loading:'eager',decoding:'async'}));
+        button.appendChild(thumb);
+        button.appendChild(el('span',{class:'stage-preview-action'},count===1?'View photo':'View all '+count+' photos'));
+        button.addEventListener('click',function(){showStage(p,side,button);});
+        group.appendChild(button);view.appendChild(group);
       });
     }
     function setFeature(i,scroll){
