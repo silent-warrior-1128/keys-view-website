@@ -84,6 +84,33 @@
  .home-permits > div{padding:20px}
 }
 @media(max-width:380px){.story-card{grid-template-columns:40% 60%}.story-body{padding:10px}.story-body h3{font-size:16px}}
+
+/* A compact visual index of trades, using only photographs of our actual work. */
+.home-scope{grid-column:1/-1;min-width:0;scroll-margin-top:16px;background:#111;color:#fff;border-radius:6px;padding:24px;margin:6px 0 12px}
+.scope-intro{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:18px}
+.scope-intro .scope-eyebrow{font:700 10px/1.5 Montserrat,system-ui,sans-serif;letter-spacing:.18em;color:#C5A059;margin:0 0 5px}
+.scope-intro h3{font:400 clamp(34px,4vw,44px)/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;margin:0}
+.scope-intro .scope-copy{font-size:14px;color:#dededb;line-height:1.45;margin:6px 0 0;max-width:550px}
+.scope-intro > a{font-size:13px;color:#C5A059;font-weight:700;text-underline-offset:4px;padding:9px 0}
+.scope-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.scope-card{display:flex;flex-direction:column;min-width:0;border:1px solid #414141;border-radius:4px;overflow:hidden;text-decoration:none;background:#232323;color:#fff}
+.scope-card img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#333}
+.scope-card > span{display:flex;align-items:center;justify-content:space-between;flex:1;gap:4px;padding:10px;font:700 13px/1.3 Montserrat,system-ui,sans-serif}
+.scope-card .scope-arrow{color:#C5A059;flex:none}
+.scope-card:hover,.scope-card:focus-visible{border-color:#C5A059;color:#C5A059}
+.scope-shortcuts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.scope-shortcuts .scope-jump{font-size:13px;font-weight:700;text-decoration-color:#8A6A2B;text-underline-offset:4px;color:#111;padding:8px 0}
+@media(max-width:700px){
+ .home-scope{padding:14px;margin:4px 0 8px}
+ .scope-intro{margin-bottom:12px;gap:4px}
+ .scope-intro .scope-copy{font-size:13px}
+ .scope-intro > a{font-size:12px;padding:4px 0}
+ .scope-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .scope-card > span{padding:8px;font-size:12px}
+ .scope-shortcuts{gap:8px 14px}
+ .scope-shortcuts .btn{min-height:40px;font-size:11px;padding:6px 12px}
+ .scope-shortcuts .scope-jump{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -140,11 +167,58 @@
         <h2 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: 0.02em" id="recent-projects-heading">Completed Work</h2>
         <div style="width: 72px; height: 3px; background: #C5A059; margin-top: 24px"></div>
       </div>
-      <a class="btn btn-line" href="projects.html">View all projects</a>
+      <div class="scope-shortcuts">
+        <a class="scope-jump" href="#home-scope">Explore our scope of work ↓</a>
+        <a class="btn btn-line" href="projects.html">View all projects</a>
+      </div>
     </div>
     <div id="recent-projects" style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px">
       <p>Loading project photos…</p>
     </div>
+    <section id="home-scope" class="home-scope" aria-labelledby="scope-heading">
+      <div class="scope-intro">
+        <div>
+          <p class="scope-eyebrow">SCOPE OF WORK · REAL PROJECT PHOTOS</p>
+          <h3 id="scope-heading">From structure to finish</h3>
+          <p class="scope-copy">See the range of work we do. Select a trade to explore the project behind the photo.</p>
+        </div>
+        <a href="services.html">Explore our services →</a>
+      </div>
+      <div class="scope-grid">
+        <a class="scope-card" href="projects.html?project=new--51st-street-residence--miami">
+          <img src="images/project--new--51st-street-residence--miami--work.jpg" alt="Concrete slab and formwork at the 51st Street residence" loading="lazy" decoding="async">
+          <span>Concrete &amp; foundations <span class="scope-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="scope-card" href="projects.html?project=new--residential-construction--homestead">
+          <img src="images/project--new--residential-construction--homestead--work-02.jpg" alt="Concrete block walls taking shape at a Homestead jobsite" loading="lazy" decoding="async">
+          <span>Blockwork <span class="scope-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="scope-card" href="projects.html?project=exterior--st-john-restoration--unspecified">
+          <img src="images/project--exterior--st-john-restoration--unspecified--work.jpg" alt="Crew applying exterior wall finish during St. John restoration" loading="lazy" decoding="async">
+          <span>Stucco <span class="scope-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="scope-card" href="projects.html?project=exterior--culmer-facade-beautification--overtown-miami">
+          <img src="images/project--exterior--culmer-facade-beautification--overtown-miami--work.jpg" alt="Exterior painting during the Culmer facade improvements" loading="lazy" decoding="async">
+          <span>Painting <span class="scope-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="scope-card" href="projects.html?project=additions--home-addition-and-remodel--miami-shores">
+          <img src="images/project--additions--home-addition-and-remodel--miami-shores--work-05.jpg" alt="Sliding glass door installation during a residential addition" loading="lazy" decoding="async">
+          <span>Doors &amp; windows <span class="scope-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="scope-card" href="projects.html?project=remodel--kitchen-bath-and-interior-renovation--unspecified">
+          <img src="images/project--remodel--kitchen-bath-and-interior-renovation--unspecified--work-05.jpg" alt="Hexagonal backsplash tile during a kitchen renovation" loading="lazy" decoding="async">
+          <span>Tile &amp; flooring <span class="scope-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="scope-card" href="projects.html?project=additions--home-addition-and-remodel--miami-shores">
+          <img src="images/project--additions--home-addition-and-remodel--miami-shores--after-03.jpg" alt="Completed bathroom with patterned tile, vanity and glass shower" loading="lazy" decoding="async">
+          <span>Bathrooms <span class="scope-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="scope-card" href="projects.html?project=new--51st-street-residence--miami">
+          <img src="images/project--new--51st-street-residence--miami--after-02.jpg" alt="Completed kitchen with white cabinetry and an island" loading="lazy" decoding="async">
+          <span>Kitchens <span class="scope-arrow" aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+    </section>
     <aside class="home-permits">
       <img src="images/project--exterior--on-the-job-field-work--unspecified--work.jpg" alt="Exterior wall repair during construction" loading="lazy">
       <div>
@@ -258,6 +332,6 @@
 </div>
 
 <script src="js/main.js" defer></script>
-<script src="project-gallery.js?v=12" defer></script>
+<script src="project-gallery.js?v=13" defer></script>
 </body>
 </html>

@@ -122,6 +122,9 @@
   }
   function renderHome(P){
     var home=document.getElementById('recent-projects');if(!home)return;
+    // Keep the static, accessible scope panel in the portfolio even without a valid photo-list response.
+    var scope=document.getElementById('home-scope');
+    if(scope&&home.contains(scope))home.insertAdjacentElement('afterend',scope);
     home.innerHTML='';
     var selected=HOME_STORIES.map(function(id){return P.find(function(p){return p.id===id&&p.completed;});}).filter(Boolean);
     if(!selected.length)selected=P.filter(function(p){return p.completed;}).slice(0,7);
@@ -146,7 +149,11 @@
       var links=el('div',{class:'story-links'});links.appendChild(el('a',{class:'story-project',href:href},'View project →'));
       links.appendChild(serviceLink(story.service));content.appendChild(links);
       card.appendChild(content);home.appendChild(card);
+      // Preserve the first featured project high on the page, then show our trades before the remaining projects.
+      if(i===0&&scope)home.appendChild(scope);
     });
+    // A link from Services may arrive before the generated stories have been laid out.
+    if(scope&&window.location.hash==='#home-scope')requestAnimationFrame(function(){scope.scrollIntoView({block:'start'});});
   }
   function initGallery(P){
     var grid=document.getElementById('project-photo-grid');if(!grid)return;
