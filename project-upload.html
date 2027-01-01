@@ -8,32 +8,40 @@
 *{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:var(--navy);font:16px/1.5 system-ui,sans-serif}header{background:var(--navy);color:white;padding:20px max(20px,calc((100% - 920px)/2));font-weight:750;letter-spacing:.12em;font-size:14px}main{max-width:960px;margin:auto;padding:28px 20px 50px}h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:8px 0}h2{font-size:21px;margin:0 0 16px}p{color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:24px;margin:20px 0}.fields,.photos{display:grid;grid-template-columns:1fr 1fr;gap:16px}.wide{grid-column:1/-1}label{display:block;font-weight:650}input,select{display:block;width:100%;margin-top:6px;font:inherit;border:1px solid #b6c0ca;background:white;padding:10px;border-radius:6px;color:var(--navy)}input[type=file]{font-size:14px;padding:12px}.photo{background:#f5f6f8;padding:16px;border-radius:8px;min-width:0}.photo img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#e4e9ed;border-radius:6px;margin-top:10px}.photo img[hidden]{display:none}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.button,button{border:0;background:var(--navy);color:white;font:inherit;font-weight:650;padding:12px 18px;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}.gold{background:var(--gold);color:var(--navy)}button:disabled{opacity:.5;cursor:not-allowed}.status{padding:12px 14px;background:#e8f2ed;border-radius:6px;color:#154c37;overflow-wrap:anywhere}.status.error{background:#fbe8e8;color:#922b21}.small{font-size:14px}.filenames{font-size:14px;overflow-wrap:anywhere}a{color:#385c83}ul,ol{padding-left:22px}li{margin:8px 0}@media(max-width:620px){.fields,.photos{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:18px}.actions>*{width:100%}}
 </style></head><body>
 <header>KEYS VIEW CONSTRUCTION GROUP</header>
-<main><h1>Add a before &amp; after project</h1><p>Choose two real project photos and enter the details. This tool prepares the photos for GitHub; it doesn't upload anything until you do so yourself.</p>
+<main><h1>Add a before &amp; after project</h1><p>Choose one or more before and after photos and enter the details. This tool prepares the photos for GitHub; it doesn't upload anything until you do so yourself.</p>
 <section class="panel"><h2>1. Project details</h2><div class="fields">
+<label class="wide">Add photos to an existing project (optional)<select id="existing"><option value="">New project</option></select></label>
 <label class="wide">Project name<input id="name" type="text" placeholder="Kitchen remodel" maxlength="70"></label>
 <label>City<input id="city" type="text" placeholder="Fort Lauderdale" maxlength="50"></label>
 <label>Project type<select id="category"><option value="remodel">Remodeling</option><option value="new">New construction</option><option value="additions">Additions</option><option value="code">Code resolution</option></select></label>
 </div></section>
 <section class="panel"><h2>2. Choose before &amp; after photos</h2><div class="photos">
-<div class="photo"><label>Before photo<input id="before" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="before-preview" alt="Selected before photo" hidden></div>
-<div class="photo"><label>After photo<input id="after" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="after-preview" alt="Selected after photo" hidden></div>
+<div class="photo"><label>Before photos<input id="before" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><img id="before-preview" alt="First selected before photo" hidden><p class="small" id="before-count"></p></div>
+<div class="photo"><label>After photos<input id="after" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><img id="after-preview" alt="First selected after photo" hidden><p class="small" id="after-count"></p></div>
 </div><p class="small">Choose JPG, PNG or WebP. For the best slider, use matching angles. Photos are resized to web-friendly JPEGs in your browser and metadata is removed. Only use photos you have permission to publish; avoid visible private details.</p>
-<div class="actions"><button id="prepare" class="gold">Prepare both photos</button></div>
+<div class="actions"><button id="prepare" class="gold">Prepare photos</button></div>
 <div id="status" class="status" role="status" aria-live="polite" hidden></div>
-<div id="downloads" hidden><p class="filenames" id="files"></p><div class="actions"><button id="download-before">Download before</button><button id="download-after">Download after</button></div></div>
+<div id="downloads" hidden><p class="filenames" id="files"></p><div class="actions" id="download-buttons"></div><div class="actions"><button id="download-all" class="gold">Download all as ZIP</button></div><p class="small">If using the ZIP, extract it before uploading the images to GitHub.</p></div>
 </section>
-<section class="panel"><h2>3. Upload to GitHub</h2><ol><li>Download both prepared photos above. Keep their generated filenames.</li><li>Open the upload folder below and select or drag both downloaded photos onto GitHub.</li><li>Select <strong>Commit changes</strong>. The site will automatically pick up the complete pair after GitHub Pages publishes.</li></ol><div class="actions"><a class="button gold" target="_blank" rel="noopener" href="https://github.com/silent-warrior-1128/keys-view-website/upload/main/images">Open GitHub upload folder</a><a class="button" target="_blank" rel="noopener" href="projects.html">View project gallery</a></div><p class="small">To update a project, use the same name, city, and type again to replace its matching files. To remove one, delete both files in GitHub. A photo without its partner will not appear.</p></section>
+<section class="panel"><h2>3. Upload to GitHub</h2><ol><li>Download the prepared photos above. Keep their generated filenames.</li><li>Open the upload folder below and select or drag all downloaded photos onto GitHub.</li><li>Select <strong>Commit changes</strong>. The site will automatically group the photos under the project after GitHub Pages publishes.</li></ol><div class="actions"><a class="button gold" target="_blank" rel="noopener" href="https://github.com/silent-warrior-1128/keys-view-website/upload/main/images">Open GitHub upload folder</a><a class="button" target="_blank" rel="noopener" href="projects.html">View project gallery</a></div><p class="small">To add more photos, choose an existing project above. You can select only before photos or only after photos for an existing project. To remove photos, delete them in GitHub. Projects appear when at least one before and one after photo are present.</p></section>
 <p class="small">Photos stay on your device during preparation. GitHub and your live website receive only the files you choose to upload.</p>
 </main><script>
 (function(){
 'use strict';
-const $=id=>document.getElementById(id), previews={}, result={};
-function slug(s){return s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+const $=id=>document.getElementById(id), previews={}, existing=Object.create(null);let result=[];
+function slug(s){return s.normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function title(value){return value.split('-').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ');}
 function status(text,error){$('status').hidden=false;$('status').textContent=text;$('status').classList.toggle('error',!!error);}
-function invalidate(){$('downloads').hidden=true;$('status').hidden=true;for(const k of Object.keys(result))delete result[k];}
-for(const field of ['name','city','category']) $(field).addEventListener('input',invalidate);
+function invalidate(){$('downloads').hidden=true;$('status').hidden=true;result=[];}
+for(const field of ['name','city','category']) $(field).addEventListener('input',()=>{$('existing').value='';invalidate();});
+fetch('project-photos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(paths=>{
+ if(!Array.isArray(paths))return;
+ paths.forEach(path=>{if(typeof path!=='string')return;const m=path.match(/^\/?images\/project--(new|remodel|additions|code)--([a-z0-9]+(?:-[a-z0-9]+)*)--([a-z0-9]+(?:-[a-z0-9]+)*)--(before|after)(?:-(\d+))?(?: \((\d+)\))?\.(jpe?g|png|webp)$/i);if(!m)return;const key=m.slice(1,4).join('--').toLowerCase(),side=m[4].toLowerCase();if(!existing[key])existing[key]={category:m[1],name:title(m[2]),city:title(m[3]),before:0,after:0};existing[key][side]=Math.max(existing[key][side],Number(m[5]||m[6]||1));});
+ Object.keys(existing).sort().forEach(key=>{const p=existing[key],o=document.createElement('option');o.value=key;o.textContent=p.name+' — '+p.city;$('existing').appendChild(o);});
+}).catch(()=>{});
+$('existing').addEventListener('change',()=>{invalidate();const p=existing[$('existing').value];if(p){$('name').value=p.name;$('city').value=p.city;$('category').value=p.category;}});
 for(const side of ['before','after']) $(side).addEventListener('change',()=>{
- invalidate();if(previews[side]) URL.revokeObjectURL(previews[side]);const file=$(side).files[0], img=$(side+'-preview');img.hidden=!file;if(file){previews[side]=URL.createObjectURL(file);img.src=previews[side];}else img.removeAttribute('src');
+ invalidate();if(previews[side]) URL.revokeObjectURL(previews[side]);const files=$(side).files,file=files[0],img=$(side+'-preview');img.hidden=!file;$(side+'-count').textContent=files.length?files.length+' photo'+(files.length===1?'':'s')+' selected':'';if(file){previews[side]=URL.createObjectURL(file);img.src=previews[side];}else img.removeAttribute('src');
 });
 async function optimize(file){
  if(!file || !/^image\/(jpeg|png|webp)$/i.test(file.type))throw Error('Choose a JPG, PNG or WebP image for each side.');
@@ -44,17 +52,36 @@ async function optimize(file){
  const blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',0.88));if(!blob)throw Error('Could not prepare photo. Try a smaller image.');return blob;
  }finally{URL.revokeObjectURL(url);}
 }
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 $('prepare').addEventListener('click',async()=>{
  invalidate();const name=slug($('name').value), city=slug($('city').value);if(!name||!city){status('Enter a project name and city first.',true);return;}
- const before=$('before').files[0],after=$('after').files[0];if(!before||!after){status('Select both before and after photos.',true);return;}
+ const existingKey=$('existing').value, photos=existing[existingKey];const before=Array.from($('before').files),after=Array.from($('after').files);
+ if(!photos&&(!before.length||!after.length)){status('New projects need at least one before and one after photo.',true);return;}
+ if(!before.length&&!after.length){status('Select at least one photo.',true);return;}
+ if(before.length+after.length>40){status('Please prepare up to 40 photos at a time.',true);return;}
  const key='project--'+$('category').value+'--'+name+'--'+city;
+ if(!photos&&existing[key.slice(9)]){status('This project already exists. Select it from the existing project list above to add photos without overwriting.',true);return;}
  $('prepare').disabled=true;
- const inputs=['name','city','category','before','after'];inputs.forEach(id=>$(id).disabled=true);
+ const inputs=['existing','name','city','category','before','after'];inputs.forEach(id=>$(id).disabled=true);
  status('Preparing your photos…');
- try{const blobs=await Promise.all([optimize(before),optimize(after)]);for(const [i,side] of ['before','after'].entries())result[side]={blob:blobs[i],name:key+'--'+side+'.jpg'};
- $('files').textContent=result.before.name+' • '+result.after.name;$('downloads').hidden=false;status('Ready. Download both photos, then upload them to the GitHub folder.');
- }catch(e){status(e.message||'Photo could not be prepared.',true);}finally{inputs.forEach(id=>$(id).disabled=false);$('prepare').disabled=false;}
+ try{
+ for(const side of ['before','after']){
+ const files=side==='before'?before:after;const start=photos?photos[side]+1:1;
+ for(let i=0;i<files.length;i++){const n=start+i, suffix=n===1?'':'-'+String(n).padStart(2,'0');result.push({blob:await optimize(files[i]),name:key+'--'+side+suffix+'.jpg',side});}
+ }
+ $('files').textContent=result.length+' prepared photo'+(result.length===1?'':'s');const buttons=$('download-buttons');buttons.innerHTML='';
+ result.forEach((file,i)=>{const button=document.createElement('button');button.textContent='Download '+file.side+' '+(result.slice(0,i+1).filter(x=>x.side===file.side).length);button.addEventListener('click',()=>download(file.blob,file.name));buttons.appendChild(button);});
+ $('downloads').hidden=false;status('Ready. Download your photos, then upload them to the GitHub folder.');
+ }catch(e){result=[];status(e.message||'Photo could not be prepared.',true);}finally{inputs.forEach(id=>$(id).disabled=false);$('prepare').disabled=false;}
 });
-for(const side of ['before','after']) $('download-'+side).addEventListener('click',()=>{if(!result[side])return;const url=URL.createObjectURL(result[side].blob),a=document.createElement('a');a.href=url;a.download=result[side].name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);});
+// Small standards-compatible uncompressed ZIP; JPEGs are already compressed.
+function crc32(bytes){let c=0xffffffff;for(const b of bytes){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;}
+async function zip(files){
+ const parts=[],central=[];let offset=0,cs=0;const enc=new TextEncoder();
+ for(const f of files){const name=enc.encode(f.name),data=new Uint8Array(await f.blob.arrayBuffer()),crc=crc32(data);const local=new Uint8Array(30),l=new DataView(local.buffer);l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint32(14,crc,true);l.setUint32(18,data.length,true);l.setUint32(22,data.length,true);l.setUint16(26,name.length,true);parts.push(local,name,data);
+ const header=new Uint8Array(46),h=new DataView(header.buffer);h.setUint32(0,0x02014b50,true);h.setUint16(4,20,true);h.setUint16(6,20,true);h.setUint32(16,crc,true);h.setUint32(20,data.length,true);h.setUint32(24,data.length,true);h.setUint16(28,name.length,true);h.setUint32(42,offset,true);central.push(header,name);cs+=header.length+name.length;offset+=local.length+name.length+data.length;}
+ const end=new Uint8Array(22),e=new DataView(end.buffer);e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,offset,true);return new Blob([...parts,...central,end],{type:'application/zip'});
+}
+$('download-all').addEventListener('click',async()=>{if(!result.length)return;const button=$('download-all');button.disabled=true;try{download(await zip(result),'keys-view-project-photos.zip');}catch(e){status('Could not create ZIP. Use the individual download buttons instead.',true);}finally{button.disabled=false;}});
 })();
 </script></body></html>
