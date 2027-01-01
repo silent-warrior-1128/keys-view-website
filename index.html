@@ -14,6 +14,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Montserrat:wght@600;700&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<style>
+@media (max-width:700px) {
+  header > div { padding:12px 16px !important; gap:10px !important; }
+  header nav { gap:6px 14px !important; }
+  header nav .navlink { font-size:12px !important; }
+  header nav .btn { min-height:36px !important; padding:0 12px !important; font-size:11px !important; }
+  #home-hero > div { padding:24px 16px 28px !important; gap:20px !important; }
+  #home-hero > div > div:first-child { flex-basis:100% !important; }
+  #home-hero h1 { font-size:clamp(42px,11vw,58px) !important; }
+  #home-hero h1 + div { margin:14px 0 !important; }
+  #home-hero > div > div:first-child > p:first-child { font-size:10px !important; letter-spacing:.15em !important; margin-bottom:10px !important; }
+  #home-hero > div > div:first-child > p:not(:first-child) { font-size:15px !important; line-height:1.5 !important; margin-bottom:16px !important; }
+  #home-hero .btn { min-height:40px !important; padding:10px 14px !important; font-size:12px !important; }
+  #home-featured-photo { order:-1; flex-basis:100% !important; }
+  #home-featured-photo a > div { aspect-ratio:16/9 !important; }
+  #home-recent-work > div { padding:28px 16px 36px !important; }
+  #home-recent-work h2 { font-size:38px !important; }
+  #home-recent-work h2 + div { margin-top:12px !important; }
+  #recent-projects { margin-top:18px !important; gap:16px !important; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,7 +60,7 @@
 </header>
 <main id="main">
 
-<section style="background: #10243A; color: #FFFFFF; border-top: 1px solid #22394F">
+<section id="home-hero" style="background: #10243A; color: #FFFFFF; border-top: 1px solid #22394F">
   <div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
     <div style="flex: 1 1 480px; min-width: 0">
       <p style="margin: 0 0 20px; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.32em; color: #C5A059">CONSTRUCTION · REMODELING · CODE RESOLUTION</p>
@@ -51,11 +72,52 @@
         <a class="btn btn-ghost" href="services.html#checker">Have a code violation?</a>
       </div>
     </div>
-    <div style="flex: 1 1 420px; min-width: 0">
-      <div style="aspect-ratio: 4 / 5; position: relative">
-        <img src="images/hero-home-dusk.svg" alt="A modern two-story home at dusk with the sun setting behind it" style="width: 100%; height: 100%; object-fit: cover; display: block">
-        <div style="position: absolute; top: 24px; right: -12px; width: 120px; height: 120px; border-top: 3px solid #C5A059; border-right: 3px solid #C5A059" aria-hidden="true"></div>
+    <div id="home-featured-photo" style="flex: 1 1 420px; min-width: 0">
+      <a href="projects.html?project=remodel--overtown-heritage-corner--overtown-miami" style="display:block;color:white;text-decoration:none;position:relative">
+        <div style="aspect-ratio: 4 / 5; position: relative;overflow:hidden;border-radius:4px">
+          <img src="images/project--remodel--overtown-heritage-corner--overtown-miami--after-03.jpg" alt="Completed Heritage Corner building mural in Overtown, Miami" style="width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block">
+          <span style="position:absolute;bottom:0;left:0;right:0;padding:12px 16px;background:rgba(16,36,58,.88);font-size:14px;font-weight:600">Heritage Corner · Overtown, Miami</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="home-recent-work" style="background: #FFFFFF">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+      <div>
+        <p style="margin: 0 0 12px; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.32em; color: #8A6A2B">RECENT WORK</p>
+        <h2 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: 0.02em" id="recent-projects-heading">Project examples</h2>
+        <div style="width: 72px; height: 3px; background: #C5A059; margin-top: 24px"></div>
       </div>
+      <a class="btn btn-line" href="projects.html">View all projects</a>
+    </div>
+    <div id="recent-projects" style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px">
+      <a class="card" href="projects.html" style="display: block; text-decoration: none; color: #10243A; border: 1px solid #DDE2E7; border-radius: 4px; overflow: hidden">
+        <img src="images/kitchen-after.svg" alt="Remodeled kitchen with navy cabinets and an emerald island" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+        <div style="padding: 24px">
+          <span style="display: inline-block; padding: 4px 10px; background: #F5F6F8; border-radius: 2px; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.12em; color: #10243A">REMODELING</span>
+          <h3 style="margin: 12px 0 4px; font-family: Montserrat, system-ui, sans-serif; font-size: 20px">Kitchen remodel</h3>
+          <p style="margin: 0; font-size: 16px; color: #4A5561">Illustrative example</p>
+        </div>
+      </a>
+      <a class="card" href="projects.html" style="display: block; text-decoration: none; color: #10243A; border: 1px solid #DDE2E7; border-radius: 4px; overflow: hidden">
+        <img src="images/new-home.svg" alt="Newly built modern two-story home" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+        <div style="padding: 24px">
+          <span style="display: inline-block; padding: 4px 10px; background: #F5F6F8; border-radius: 2px; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.12em; color: #10243A">NEW CONSTRUCTION</span>
+          <h3 style="margin: 12px 0 4px; font-family: Montserrat, system-ui, sans-serif; font-size: 20px">New single-family home</h3>
+          <p style="margin: 0; font-size: 16px; color: #4A5561">Illustrative example</p>
+        </div>
+      </a>
+      <a class="card" href="projects.html" style="display: block; text-decoration: none; color: #10243A; border: 1px solid #DDE2E7; border-radius: 4px; overflow: hidden">
+        <img src="images/violation-after.svg" alt="Home with a resolved code violation, marked with a green check" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+        <div style="padding: 24px">
+          <span style="display: inline-block; padding: 4px 10px; background: #E3F0EC; border-radius: 2px; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.12em; color: #0B6655">VIOLATION CLOSED</span>
+          <h3 style="margin: 12px 0 4px; font-family: Montserrat, system-ui, sans-serif; font-size: 20px">Code violation resolution</h3>
+          <p style="margin: 0; font-size: 16px; color: #4A5561">Illustrative example</p>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -143,44 +205,7 @@
   </div>
 </section>
 
-<section style="background: #FFFFFF">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
-      <div>
-        <p style="margin: 0 0 12px; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.32em; color: #8A6A2B">RECENT WORK</p>
-        <h2 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: 0.02em" id="recent-projects-heading">Project examples</h2>
-        <div style="width: 72px; height: 3px; background: #C5A059; margin-top: 24px"></div>
-      </div>
-      <a class="btn btn-line" href="projects.html">View all projects</a>
-    </div>
-    <div id="recent-projects" style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px">
-      <a class="card" href="projects.html" style="display: block; text-decoration: none; color: #10243A; border: 1px solid #DDE2E7; border-radius: 4px; overflow: hidden">
-        <img src="images/kitchen-after.svg" alt="Remodeled kitchen with navy cabinets and an emerald island" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
-        <div style="padding: 24px">
-          <span style="display: inline-block; padding: 4px 10px; background: #F5F6F8; border-radius: 2px; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.12em; color: #10243A">REMODELING</span>
-          <h3 style="margin: 12px 0 4px; font-family: Montserrat, system-ui, sans-serif; font-size: 20px">Kitchen remodel</h3>
-          <p style="margin: 0; font-size: 16px; color: #4A5561">Illustrative example</p>
-        </div>
-      </a>
-      <a class="card" href="projects.html" style="display: block; text-decoration: none; color: #10243A; border: 1px solid #DDE2E7; border-radius: 4px; overflow: hidden">
-        <img src="images/new-home.svg" alt="Newly built modern two-story home" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
-        <div style="padding: 24px">
-          <span style="display: inline-block; padding: 4px 10px; background: #F5F6F8; border-radius: 2px; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.12em; color: #10243A">NEW CONSTRUCTION</span>
-          <h3 style="margin: 12px 0 4px; font-family: Montserrat, system-ui, sans-serif; font-size: 20px">New single-family home</h3>
-          <p style="margin: 0; font-size: 16px; color: #4A5561">Illustrative example</p>
-        </div>
-      </a>
-      <a class="card" href="projects.html" style="display: block; text-decoration: none; color: #10243A; border: 1px solid #DDE2E7; border-radius: 4px; overflow: hidden">
-        <img src="images/violation-after.svg" alt="Home with a resolved code violation, marked with a green check" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
-        <div style="padding: 24px">
-          <span style="display: inline-block; padding: 4px 10px; background: #E3F0EC; border-radius: 2px; font-family: Montserrat, system-ui, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.12em; color: #0B6655">VIOLATION CLOSED</span>
-          <h3 style="margin: 12px 0 4px; font-family: Montserrat, system-ui, sans-serif; font-size: 20px">Code violation resolution</h3>
-          <p style="margin: 0; font-size: 16px; color: #4A5561">Illustrative example</p>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
+
 
 <section style="background: #0B6655; color: #FFFFFF">
   <div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
