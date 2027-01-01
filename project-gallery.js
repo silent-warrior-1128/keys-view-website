@@ -43,8 +43,24 @@
     'hardscape--driveway-transformation--unspecified',
     'new--residential-exterior-and-landscaping--unspecified'
   ];
-  // Keep the uploaded original, but omit the exact duplicate in the public gallery.
-  var OMIT = 'images/project--remodel--overtown-heritage-corner--overtown-miami--before-03.jpg';
+  // Preserve source images in the archive; omit weaker or repetitive views from public galleries.
+  var OMIT = new Set([
+    'images/project--remodel--overtown-heritage-corner--overtown-miami--before-03.jpg',
+    'images/project--remodel--structural-and-interior-repairs--unspecified--work-05.jpg',
+    'images/project--exterior--commercial-storefront-restoration--unspecified--after-02.jpg',
+    'images/project--new--residential-exterior-and-landscaping--unspecified--after-03.jpg',
+    'images/project--remodel--kitchen-bath-and-interior-renovation--unspecified--after-03.jpg',
+    'images/project--remodel--kitchen-bath-and-interior-renovation--unspecified--after-04.jpg',
+    'images/project--remodel--overtown-heritage-corner--overtown-miami--after-04.jpg',
+    'images/project--remodel--overtown-heritage-corner--overtown-miami--after.jpg',
+    'images/project--remodel--structural-and-interior-repairs--unspecified--after-03.jpg',
+    'images/project--remodel--structural-and-interior-repairs--unspecified--after-04.jpg'
+  ]);
+  // Selected hero photographs lead the After group and the project card.
+  var AFTER_LEAD = {
+    'additions--home-addition-and-remodel--miami-shores':'images/project--additions--home-addition-and-remodel--miami-shores--after-03.jpg',
+    'remodel--overtown-heritage-corner--overtown-miami':'images/project--remodel--overtown-heritage-corner--overtown-miami--after-03.jpg'
+  };
   function el(tag, attrs, text) {
     var n = document.createElement(tag);
     if (attrs) Object.keys(attrs).forEach(function(k){ n.setAttribute(k,attrs[k]); });
@@ -60,7 +76,7 @@
     paths.forEach(function(path){
       if(typeof path!=='string')return;
       path=path.replace(/^\//,'');
-      if(path===OMIT)return;
+      if(OMIT.has(path))return;
       var m=path.match(/^images\/project--(new|remodel|additions|code|exterior|hardscape)--([a-z0-9]+(?:-[a-z0-9]+)*)--([a-z0-9]+(?:-[a-z0-9]+)*)--(before|after|work|detail)(?:-(\d+))?(?: \((\d+)\))?\.(jpe?g|png|webp)$/i);
       if(!m)return;
       var key=m.slice(1,4).join('--').toLowerCase();
@@ -79,6 +95,8 @@
         if(good>0)p.photos.before.unshift(p.photos.before.splice(good,1)[0]);
       }
       if(p.id==='remodel--kitchen-bath-and-interior-renovation--unspecified')p.name='Kitchen, Bath & Interior Renovation';
+      var preferred=AFTER_LEAD[p.id],ai=p.photos.after.indexOf(preferred);
+      if(ai>0)p.photos.after.unshift(p.photos.after.splice(ai,1)[0]);
       p.cover=p.photos.after[0]||p.photos.detail[0]||p.photos.work[0]||p.photos.before[0];
       p.completed=p.photos.after.length>0;
       return p;
